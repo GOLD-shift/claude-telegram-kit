@@ -21,7 +21,7 @@ Cat e deschisa fereastra (o poti minimiza), sesiunea `Grup Claude` apare si in a
 
 ## Ce poate Claude-ul din grup
 - Raspunde cu text si citeste din `comun/`. Nu ruleaza comenzi, nu scrie sau trimite fisiere, nu are Gmail sau Drive.
-- Maximum 20 de raspunsuri pe ora. Raspunsurile consuma din limita ta de Claude.
+- Nu exista limita de raspunsuri. Raspunsurile consuma din limita ta de Claude.
 - Claude-ul din grup stie emailul contului tau. I se cere sa nu il spuna, dar e doar o instructiune.
 - Oricine e in grup ii poate scrie. Botul a fost facut de Stelian, deci el are si cheia lui.
 - Cat e inchisa fereastra, mesajele asteapta cel mult 24 de ore.

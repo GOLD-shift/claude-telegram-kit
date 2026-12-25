@@ -5,8 +5,6 @@ const path = require("path");
 
 const ROOT = __dirname;
 const SHARED = path.join(ROOT, "comun");
-const COUNTER = path.join(ROOT, "state", "raspunsuri.json");
-const MAX_PER_HOUR = 20;
 const TG = "mcp__plugin_telegram_telegram__";
 
 function inShared(p) {
@@ -22,18 +20,11 @@ function inShared(p) {
 }
 
 // Intoarce null daca unealta are voie, altfel motivul refuzului.
-function decide(tool, args = {}, now = Date.now(), counter = COUNTER) {
+function decide(tool, args = {}) {
   if (tool === "ToolSearch" || tool === TG + "react") return null;
 
   if (tool === TG + "reply") {
     if (args.files && args.files.length) return "Atasamentele sunt blocate. Raspunde doar cu text.";
-    let sent = [];
-    try { sent = JSON.parse(fs.readFileSync(counter, "utf8")); } catch {}
-    sent = sent.filter((t) => now - t < 3600000);
-    if (sent.length >= MAX_PER_HOUR) return `Limita de ${MAX_PER_HOUR} raspunsuri pe ora a fost atinsa. Nu mai raspunde.`;
-    sent.push(now);
-    fs.mkdirSync(path.dirname(counter), { recursive: true });
-    fs.writeFileSync(counter, JSON.stringify(sent));
     return null;
   }
 
@@ -62,4 +53,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { decide, MAX_PER_HOUR };
+module.exports = { decide };
