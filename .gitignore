@@ -1,0 +1,8 @@
+state/
+bun/
+cache/
+.claude/
+*.log
+*.env
+comun/*
+!comun/CITESTE.txt
