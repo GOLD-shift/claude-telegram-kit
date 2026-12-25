@@ -1,0 +1,35 @@
+name: release
+# Cand creste numarul din VERSIUNE si ajunge pe main, apare singur release-ul V<numar>.
+# Prima linie din VERSIUNE = numarul, restul = ce e nou.
+on:
+  push:
+    branches: [main]
+    paths: [VERSIUNE, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publica release-urile lipsa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          n=$(head -n 1 VERSIUNE | tr -d '\r')
+          [[ "$n" =~ ^[0-9]+$ ]] || { echo "Prima linie din VERSIUNE nu e un numar: $n"; exit 1; }
+          # versiuni mai vechi care au doar eticheta (tag): descrierea e in mesajul etichetei
+          for t in $(git tag -l 'v[0-9]*' --sort=version:refname); do
+            [ "$t" = "v$n" ] && continue
+            gh release view "$t" > /dev/null 2>&1 && continue
+            git tag -l --format='%(contents)' "$t" > note.md
+            gh release create "$t" --title "${t^^}" --notes-file note.md --latest=false
+          done
+          if ! gh release view "v$n" > /dev/null 2>&1; then
+            tail -n +2 VERSIUNE | tr -d '\r' | sed '/^$/d; s/^/- /' > note.md
+            gh release create "v$n" --target "$GITHUB_SHA" --title "V$n" --notes-file note.md --latest
+          fi

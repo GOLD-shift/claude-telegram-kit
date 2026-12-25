@@ -34,7 +34,7 @@ La fiecare pornire se verifica pe GitHub daca exista o versiune noua. Vezi ce s-
 Daca nu raspunde, scrie `/mcp` in fereastra lui si reconecteaza `telegram`. Dezinstalare: `DEZINSTALEAZA.bat`.
 
 ## Pentru Stelian
-O versiune ajunge la ceilalti doar daca cresti numarul din `VERSIUNE` (cu ce s-a schimbat) si dai push.
+O versiune ajunge la ceilalti doar daca cresti numarul din `VERSIUNE` (cu ce s-a schimbat) si dai push. Atunci apare singur si release-ul `V<numar>` pe pagina Releases de pe GitHub.
 
 La un prieten nou:
 Bot nou in BotFather cu Bot to Bot Communication Mode, adaugat in grup ca administrator fara drepturi; cheia in `D:\claude-telegram\tokens.env`, apoi `py D:\claude-telegram\pachete.py`.
