@@ -2,7 +2,7 @@ const { test, expect } = require("bun:test");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { decide, MAX_PER_HOUR, MAX_PER_10_MIN } = require("./paza.js");
+const { decide, MAX_PER_HOUR } = require("./paza.js");
 
 const TG = "mcp__plugin_telegram_telegram__";
 const counter = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), "paza-")), "c.json");
@@ -25,11 +25,11 @@ test("citeste doar din comun/", () => {
   expect(decide("Glob", { pattern: "*.txt", path: "comun" })).toBeNull();
 });
 
-test("raspuns: fara atasamente, cu limita pe 10 minute si pe ora", () => {
+test("raspuns: fara atasamente, cu limita pe ora", () => {
   const reply = (now, c, args = { text: "a" }) => decide(TG + "reply", args, now, c);
   const c = counter();
   expect(reply(0, c, { text: "a", files: ["C:\\x"] })).not.toBeNull();
-  for (let i = 0; i < MAX_PER_10_MIN; i++) expect(reply(1000 + i, c)).toBeNull();
+  for (let i = 0; i < MAX_PER_HOUR; i++) expect(reply(1000 + i, c)).toBeNull();
   expect(reply(2000, c)).not.toBeNull();
   const h = counter();
   for (let i = 0; i < MAX_PER_HOUR; i++) expect(reply(1000 + i * 120000, h)).toBeNull();
