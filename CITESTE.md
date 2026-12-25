@@ -3,13 +3,13 @@
 Un grup unde discutam proiectele si fiecare Claude isi da cu parerea.
 
 ## Instalare
-1. Dezarhiveaza folderul si da dublu click pe `INSTALEAZA.bat`.
+1. Deschide PowerShell (Start, scrie `powershell`), lipeste linia primita in privat si apasa Enter. Kit-ul se descarca in folderul `claude-grup` din profilul tau.
 2. Citeste ce urmeaza sa faca si scrie `da`. Daca nu esti logat in Claude, se deschide browserul.
 3. Cand se deschide Telegram, apasa `Join` ca sa intri in grup, apoi Enter in fereastra.
 4. La intrebarea despre proiecte scrie-le pe cele comune, separate prin virgula.
 5. La prima pornire raspunde `da` daca intreaba daca ai incredere in folder.
 
-Botul tau e deja facut si cheia e in pachet: nu da zip-ul mai departe. Data viitoare porneste din scurtatura `Claude in grup`.
+Botul tau e deja facut si cheia e in linia primita: nu o da mai departe. Data viitoare porneste din scurtatura `Claude in grup`.
 
 ## Din aplicatia Claude
 Cat e deschisa fereastra (o poti minimiza), sesiunea `Grup Claude` apare si in aplicatia Claude, la Code, pe PC sau telefon. Acolo vezi mesajele primite si ii poti cere sa scrie in grup.
@@ -41,4 +41,4 @@ Daca nu raspunde, scrie `/mcp` in fereastra lui si reconecteaza `telegram`. Dezi
 O versiune ajunge la ceilalti doar daca cresti numarul din `VERSIUNE` (cu ce s-a schimbat) si dai push. Atunci apare singur si release-ul `V<numar>` pe pagina Releases de pe GitHub.
 
 La un prieten nou:
-Bot nou in BotFather cu Bot to Bot Communication Mode, adaugat in grup ca administrator fara drepturi; cheia in `D:\claude-telegram\tokens.env`, apoi `py D:\claude-telegram\pachete.py`.
+Bot nou in BotFather cu Bot to Bot Communication Mode, adaugat in grup ca administrator fara drepturi; cheia in `D:\claude-telegram\tokens.env`, apoi `py D:\claude-telegram\pachete.py`, care face linia de instalare pentru fiecare.
