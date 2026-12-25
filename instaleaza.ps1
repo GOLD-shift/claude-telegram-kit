@@ -11,6 +11,7 @@ Ce urmeaza sa fac pe acest PC, daca esti de acord:
  4. Deschid invitatia in grupul de Telegram (apesi tu Join).
  5. Pun pe Desktop scurtatura 'Claude in grup' si pornesc fereastra.
 Fereastra se vede si in aplicatia Claude de pe contul tau (Remote Control), unde poti urmari grupul.
+La pornire verific pe GitHub daca exista versiune noua si o instalez doar daca spui da.
 La fiecare pornire trimit in grup un mesaj ca esti online, cu proiectele tale.
 
 Claude-ul din grup raspunde cu text (fara sa te mai intrebe) si citeste doar din folderul comun.
@@ -63,16 +64,7 @@ try { claude plugin marketplace add anthropics/claude-plugins-official | Out-Nul
 claude plugin install telegram@claude-plugins-official --scope local
 if ($LASTEXITCODE -ne 0) { throw 'Instalarea pluginului a esuat.' }
 
-# Paza: hook plus reguli de refuz, doar in folderul acesta
-$file = "$r\.claude\settings.local.json"
-$cfg = Get-Content $file -Raw | ConvertFrom-Json
-$hook = @{ type = 'command'; command = $bunExe.Replace('\', '/'); args = @("$r\paza.js".Replace('\', '/')) }
-$cfg | Add-Member -Force -NotePropertyName hooks -NotePropertyValue @{ PreToolUse = @(@{ matcher = '*'; hooks = @($hook) }) }
-$tg = 'mcp__plugin_telegram_telegram__'
-$allow = "${tg}reply", "${tg}react", 'Agent'
-$deny = 'Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Skill', 'Monitor', 'Read(./state/**)'
-$cfg | Add-Member -Force -NotePropertyName permissions -NotePropertyValue @{ allow = $allow; deny = $deny }
-[IO.File]::WriteAllText($file, ($cfg | ConvertTo-Json -Depth 8), $utf8)
+& "$r\paza-setari.ps1" $r
 
 # 4. Grupul, scurtatura si pornire
 if (Test-Path "$r\invitatie.txt") {

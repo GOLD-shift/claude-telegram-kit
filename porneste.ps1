@@ -5,6 +5,9 @@ $bin = "$env:USERPROFILE\.local\bin"
 if ($env:Path -notlike "*$bin*") { $env:Path += ";$bin" }
 if (-not (Test-Path "$r\.claude\settings.local.json")) { throw 'Ruleaza intai INSTALEAZA.bat' }
 
+# Versiune noua pe GitHub? Te intreb inainte sa o instalez.
+if (& "$r\actualizeaza.ps1" $r) { & "$r\paza-setari.ps1" $r; & "$r\porneste.ps1" @args; return }
+
 # Raspunsurile sunt aprobate automat, deci paza trebuie sa mearga inainte de pornire
 $hook = (Get-Content "$r\.claude\settings.local.json" -Raw | ConvertFrom-Json).hooks.PreToolUse[0].hooks[0]
 $probe = '{"tool_name":"Bash","tool_input":{}}' | & $hook.command $hook.args[0]
@@ -42,6 +45,8 @@ try {
 
 # Fara regula asta in instructiunea de pornire, Haiku nu cheama ajutorul (verificat)
 $rule = 'REGULA OBLIGATORIE: tu esti modelul mic. Cand un om (nu un _bot) pune o intrebare despre cum sa construiasca, sa repare sau sa planifice ceva la un proiect, NU raspunzi din capul tau: primul tau pas este unealta Agent cu subagent_type ajutor, iar in prompt pui intrebarea si contextul. Abia apoi raspunzi. Exemple: in ce ordine facem lucrurile, cum salvam ceva, de ce se strica ceva. Fara ajutor raspunzi doar la saluturi, programari, anunturi si definitii scurte.'
+# La ~200k de context Claude Code rezuma singur istoricul si continua in aceeasi fereastra
+$env:CLAUDE_CODE_AUTO_COMPACT_WINDOW = '200000'
 $env:TELEGRAM_STATE_DIR = "$r\state"
 $env:BUN_INSTALL_CACHE_DIR = "$r\cache"
 # Fara Gmail, Drive si ceilalti conectori in sesiunea de grup
