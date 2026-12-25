@@ -6,7 +6,9 @@ $bunExe = (& bun -e 'console.log(process.execPath)').Trim()
 $file = "$r\.claude\settings.local.json"
 $cfg = Get-Content $file -Raw | ConvertFrom-Json
 $hook = @{ type = 'command'; command = $bunExe.Replace('\', '/'); args = @("$r\paza.js".Replace('\', '/')) }
-$cfg | Add-Member -Force -NotePropertyName hooks -NotePropertyValue @{ PreToolUse = @(@{ matcher = '*'; hooks = @($hook) }) }
+$mem = @{ type = 'command'; command = $hook.command; args = @("$r\memorie.js".Replace('\', '/')) }
+$cfg | Add-Member -Force -NotePropertyName hooks -NotePropertyValue @{ PreToolUse = @(@{ matcher = '*'; hooks = @($hook) })
+    Stop = @(@{ hooks = @($mem) }); SessionStart = @(@{ hooks = @($mem) }) }
 $tg = 'mcp__plugin_telegram_telegram__'
 $allow = "${tg}reply", "${tg}react", 'Agent'
 $deny = 'Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Skill', 'Monitor', 'Read(./state/**)'

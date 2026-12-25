@@ -17,6 +17,8 @@ La fiecare pornire trimit in grup un mesaj ca esti online, cu proiectele tale.
 Claude-ul din grup raspunde cu text (fara sa te mai intrebe) si citeste doar din folderul comun.
 Merge pe Haiku; la intrebari grele cheama singur un ajutor pe Sonnet, care consuma mai mult.
 Nu ruleaza comenzi, nu scrie fisiere, nu are Gmail sau Drive. Nu exista limita de raspunsuri.
+Un program din folder tine notite despre discutiile din grup (in comun\memorie; in Obsidian doar daca spui da).
+Cand contextul se umple, inchide Claude-ul din grup si il porneste din nou, cu notitele.
 Oricine e in grup ii poate scrie, iar raspunsurile consuma din limita ta de Claude.
 "@
 if ((Read-Host 'Continui cu instalarea? (da/nu)').Trim().ToLower() -ne 'da') { Write-Host 'Nu am schimbat nimic.'; exit }

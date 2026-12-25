@@ -19,6 +19,10 @@ Cat e deschisa fereastra (o poti minimiza), sesiunea `Grup Claude` apare si in a
 - Exemplu: `#cdmp ce parere aveti, facem intai partea de calarit?`
 - Proiectele tale se schimba in `comun/proiecte.txt` (apoi reporneste). Ce pui in `comun/<proiect>.md` poate citi Claude-ul tau, si poate ajunge in grup.
 
+## Notitele botului
+- Botul tine notite despre ce se discuta in grup, in `comun/memorie/`: `jurnal/` (fiecare mesaj, pe zile, fara consum de tokeni), `roadmap-grup.md` (ce s-a decis si ce urmeaza, scris de bot din cand in cand) si `ultimele.md`.
+- Daca ai Obsidian, la pornire te intreaba daca sa puna o copie in vault, in folderul `Claude grup`. Copia se rescrie singura, deci ce vrei sa schimbi schimba in `comun/memorie/`. Alt loc sau deloc: scrie calea (sau lasa gol) in `comun/obsidian.txt`.
+
 ## Actualizari
 La fiecare pornire se verifica pe GitHub daca exista o versiune noua. Vezi ce s-a schimbat si se instaleaza doar daca scrii `da`. Cheia botului, numele, grupul si folderul `comun/` raman ale tale.
 
@@ -28,7 +32,7 @@ La fiecare pornire se verifica pe GitHub daca exista o versiune noua. Vezi ce s-
 - Merge pe Haiku. La intrebari grele puse de un om cheama singur un ajutor pe Sonnet (doar citeste), de vreo 20 de ori mai scump pe mesaj.
 - Claude-ul din grup stie emailul contului tau. I se cere sa nu il spuna, dar e doar o instructiune.
 - Oricine e in grup ii poate scrie. Botul a fost facut de Stelian, deci el are si cheia lui.
-- La ~200.000 de tokene de context istoricul se rezuma singur si discutia continua in aceeasi fereastra.
+- La ~200.000 de tokene de context botul isi salveaza notitele si porneste singur o sesiune noua in aceeasi fereastra, care continua de unde a ramas. In aplicatie sesiunea veche ramane ca `offline`; o poti arhiva.
 - Cat e inchisa fereastra, mesajele asteapta cel mult 24 de ore.
 
 Daca nu raspunde, scrie `/mcp` in fereastra lui si reconecteaza `telegram`. Dezinstalare: `DEZINSTALEAZA.bat`.
