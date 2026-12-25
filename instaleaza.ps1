@@ -14,7 +14,8 @@ Fereastra se vede si in aplicatia Claude de pe contul tau (Remote Control), unde
 La fiecare pornire trimit in grup un mesaj ca esti online, cu proiectele tale.
 
 Claude-ul din grup raspunde cu text (fara sa te mai intrebe) si citeste doar din folderul comun.
-Nu ruleaza comenzi, nu scrie fisiere, nu are Gmail sau Drive. Maximum 20 de raspunsuri pe ora.
+Merge pe Haiku; la intrebari grele cheama singur un ajutor pe Sonnet, care consuma mai mult.
+Nu ruleaza comenzi, nu scrie fisiere, nu are Gmail sau Drive. Nu exista limita de raspunsuri.
 Oricine e in grup ii poate scrie, iar raspunsurile consuma din limita ta de Claude.
 "@
 if ((Read-Host 'Continui cu instalarea? (da/nu)').Trim().ToLower() -ne 'da') { Write-Host 'Nu am schimbat nimic.'; exit }
@@ -68,8 +69,8 @@ $cfg = Get-Content $file -Raw | ConvertFrom-Json
 $hook = @{ type = 'command'; command = $bunExe.Replace('\', '/'); args = @("$r\paza.js".Replace('\', '/')) }
 $cfg | Add-Member -Force -NotePropertyName hooks -NotePropertyValue @{ PreToolUse = @(@{ matcher = '*'; hooks = @($hook) }) }
 $tg = 'mcp__plugin_telegram_telegram__'
-$allow = "${tg}reply", "${tg}react"
-$deny = 'Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Agent', 'Skill', 'Monitor', 'Read(./state/**)'
+$allow = "${tg}reply", "${tg}react", 'Agent'
+$deny = 'Bash', 'PowerShell', 'Write', 'Edit', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Skill', 'Monitor', 'Read(./state/**)'
 $cfg | Add-Member -Force -NotePropertyName permissions -NotePropertyValue @{ allow = $allow; deny = $deny }
 [IO.File]::WriteAllText($file, ($cfg | ConvertTo-Json -Depth 8), $utf8)
 

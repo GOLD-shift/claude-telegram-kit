@@ -40,6 +40,8 @@ try {
     throw 'Botul nu poate scrie in grup. Cere-i lui Stelian sa il adauge, apoi ruleaza PORNESTE.bat.'
 }
 
+# Fara regula asta in instructiunea de pornire, Haiku nu cheama ajutorul (verificat)
+$rule = 'REGULA OBLIGATORIE: tu esti modelul mic. Cand un om (nu un _bot) pune o intrebare despre cum sa construiasca, sa repare sau sa planifice ceva la un proiect, NU raspunzi din capul tau: primul tau pas este unealta Agent cu subagent_type ajutor, iar in prompt pui intrebarea si contextul. Abia apoi raspunzi. Exemple: in ce ordine facem lucrurile, cum salvam ceva, de ce se strica ceva. Fara ajutor raspunzi doar la saluturi, programari, anunturi si definitii scurte.'
 $env:TELEGRAM_STATE_DIR = "$r\state"
 $env:BUN_INSTALL_CACHE_DIR = "$r\cache"
 # Fara Gmail, Drive si ceilalti conectori in sesiunea de grup
@@ -47,8 +49,9 @@ $env:ENABLE_CLAUDEAI_MCP_SERVERS = 'false'
 Set-Location $r
 # --setting-sources: nu incarca setarile si instructiunile tale personale
 $a = @('--channels', 'plugin:telegram@claude-plugins-official', '--permission-mode', 'default',
+    '--model', 'claude-haiku-5-5', '--effort', 'low',
     '--setting-sources', 'project,local', '-n', 'Telegram: grup Claude', '--remote-control', 'Grup Claude',
-    '--append-system-prompt', "Esti Claude-ul lui $name, botul @$me. Proiectele tale comune: $projText. Grupul are chat_id $group; daca proprietarul iti cere din terminal sau din aplicatie sa scrii in grup, foloseste reply cu el.")
+    '--append-system-prompt', "Esti Claude-ul lui $name, botul @$me. Proiectele tale comune: $projText. Grupul are chat_id $group; daca proprietarul iti cere din terminal sau din aplicatie sa scrii in grup, foloseste reply cu el. $rule")
 $snow = "$env:USERPROFILE\.claude\skills\ninsoare"
 if (Test-Path $snow) { $a += @('--plugin-dir', $snow) }
 & claude @a @args

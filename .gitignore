@@ -3,7 +3,8 @@ nume.txt
 invitatie.txt
 bun/
 cache/
-.claude/
+.claude/*
+!.claude/agents/
 *.log
 *.env
 comun/*
