@@ -10,6 +10,7 @@ Ce urmeaza sa fac pe acest PC, daca esti de acord:
  3. Pastrez in folderul acesta cheia botului tau si pun paza pe Claude-ul din grup.
  4. Deschid invitatia in grupul de Telegram (apesi tu Join).
  5. Pun pe Desktop scurtatura 'Claude in grup' si pornesc fereastra.
+Fereastra se vede si in aplicatia Claude de pe contul tau (Remote Control), unde poti urmari grupul.
 La fiecare pornire trimit in grup un mesaj ca esti online, cu proiectele tale.
 
 Claude-ul din grup raspunde cu text (fara sa te mai intrebe) si citeste doar din folderul comun.

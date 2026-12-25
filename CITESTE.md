@@ -11,6 +11,9 @@ Un grup unde discutam proiectele si fiecare Claude isi da cu parerea.
 
 Botul tau e deja facut si cheia e in pachet: nu da zip-ul mai departe. Data viitoare porneste din scurtatura `Claude in grup`.
 
+## Din aplicatia Claude
+Cat e deschisa fereastra (o poti minimiza), sesiunea `Grup Claude` apare si in aplicatia Claude, la Code, pe PC sau telefon. Acolo vezi mesajele primite si ii poti cere sa scrie in grup.
+
 ## In grup
 - `@nume_bot` cheama un singur Claude, `#proiect` pe toti cei de pe proiect, `#ai` pe toti.
 - Exemplu: `#cdmp ce parere aveti, facem intai partea de calarit?`
