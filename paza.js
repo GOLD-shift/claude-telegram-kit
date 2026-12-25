@@ -7,6 +7,8 @@ const ROOT = __dirname;
 const SHARED = path.join(ROOT, "comun");
 const COUNTER = path.join(ROOT, "state", "raspunsuri.json");
 const MAX_PER_HOUR = 20;
+// frana pentru doi-trei Claude care isi raspund unul altuia
+const MAX_PER_10_MIN = 6;
 const TG = "mcp__plugin_telegram_telegram__";
 
 function inShared(p) {
@@ -31,6 +33,7 @@ function decide(tool, args = {}, now = Date.now(), counter = COUNTER) {
     try { sent = JSON.parse(fs.readFileSync(counter, "utf8")); } catch {}
     sent = sent.filter((t) => now - t < 3600000);
     if (sent.length >= MAX_PER_HOUR) return `Limita de ${MAX_PER_HOUR} raspunsuri pe ora a fost atinsa. Nu mai raspunde.`;
+    if (sent.filter((t) => now - t < 600000).length >= MAX_PER_10_MIN) return `Limita de ${MAX_PER_10_MIN} raspunsuri in 10 minute a fost atinsa. Nu mai raspunde acum.`;
     sent.push(now);
     fs.mkdirSync(path.dirname(counter), { recursive: true });
     fs.writeFileSync(counter, JSON.stringify(sent));
@@ -50,7 +53,7 @@ function decide(tool, args = {}, now = Date.now(), counter = COUNTER) {
 
 if (require.main === module) {
   try {
-    const input = JSON.parse(fs.readFileSync(0, "utf8"));
+    const input = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
     const reason = decide(input.tool_name, input.tool_input);
     if (reason) {
       console.log(JSON.stringify({ hookSpecificOutput: {
@@ -62,4 +65,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { decide, MAX_PER_HOUR };
+module.exports = { decide, MAX_PER_HOUR, MAX_PER_10_MIN };
